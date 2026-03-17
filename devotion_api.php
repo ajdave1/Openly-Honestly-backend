@@ -87,7 +87,7 @@ if (isset($conn)) {
         // READ BY ID – Select a single devotion
         // ──────────────────────────────────────────
         case 'read':
-            $id = $_POST['id'] ?? null;
+            $devotion_date = $_POST['devotion_date'] ?? null;
 
             if (!$id) {
                 echo json_encode([
@@ -105,11 +105,11 @@ if (isset($conn)) {
                             prayer,
                             challenge
                      FROM devotion
-                     WHERE id = :id
+                     WHERE devotion_date = :devotion_date
                      LIMIT 1";
 
             $stmt = $conn->prepare($sql);
-            $stmt->execute([':id' => $id]);
+            $stmt->execute([':devotion_date' => $devotion_date]);
 
             $devotion = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -237,13 +237,70 @@ if (isset($conn)) {
         // ──────────────────────────────────────────
         // If am Unknown action
         // ──────────────────────────────────────────
+
+
+
+        
+        case 'addweek':
+            $mode = $_POST["mode"]      ?? null;
+            $week_date = $_POST["week_date"]      ?? null;
+            $week_number = $_POST["week_number"]      ?? null;
+            $topic = $_POST["topic"]      ?? null;
+            $themeVerse = $_POST["themeVerse"]      ?? null;
+            $thought = $_POST["thought"]      ?? null;
+
+        
+            if (!$mode || !$topic || !$week_number || !$week_date || !$themeVerse || !$thought) {
+                echo json_encode([
+                    "success" => false,
+                    "message" => "All fields are required: mode,week_date,week_number ,thought , topic, themeVerse"
+                ]);
+                break;
+            };
+
+             $sql = "INSERT INTO theme (mode,week_date,week_number ,thought , topic, themeVerse)
+                values(:mode, :week_date, :week_number, :thought, :topic, :themeVerse);";
+                
+            $stmt = $conn->prepare($sql);
+            $stmt->execute([
+                ':week_date'       => $week_date,
+                ':topic'      => $topic,
+                ':thought'  => $thought,
+                ':themeVerse' => $themeVerse,
+                ':week_number'     => $week_number,
+                ':mode'  => $mode
+            ]);
+
+            if ($stmt->rowCount() > 0) {
+                echo json_encode([
+                    "success" => true,
+                    "message" => "Week created successfully.",
+                    "id"      => $conn->lastInsertId()
+                ]);
+            } else {
+                echo json_encode([
+                    "success" => false,
+                    "message" => "Failed to create week."
+                ]);
+            }
+            break;
+
+
+
         default:
             echo json_encode([
                 "success" => false,
                 "message" => "Invalid action. Valid actions: create, read_all, read, update, delete."
             ]);
             break;
+
+
+
+
+
     }
+
+
 
 } else {
     echo json_encode([

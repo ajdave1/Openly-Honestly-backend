@@ -24,7 +24,7 @@ try {
      $tables[] = "
         CREATE TABLE IF NOT EXISTS devotion (
             id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-            devotion_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Used for month/year reference',
+            devotion_date  NULL DEFAULT  COMMENT 'Used for month/year reference',
             topic VARCHAR(255) NOT NULL,
             scripture VARCHAR(255) NOT NULL,
             reflection TEXT NOT NULL,
