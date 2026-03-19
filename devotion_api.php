@@ -286,6 +286,32 @@ if (isset($conn)) {
             break;
 
 
+         case 'read_week':
+                 $sql  = "SELECT mode,
+                                week_date,
+                                week_number ,
+                                thought , 
+                                topic, 
+                                themeVerse 
+                     FROM theme
+                     ORDER BY week_number ASC";
+
+            $stmt = $conn->prepare($sql);
+            $stmt->execute();
+
+            $weeks = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            echo json_encode([
+                "success" => true,
+                "data"    => $weeks
+            ]);
+            break;
+
+
+
+
+
+
 
         default:
             echo json_encode([
