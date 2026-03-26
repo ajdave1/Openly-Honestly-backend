@@ -242,6 +242,7 @@ if (isset($conn)) {
 
         
         case 'addweek':
+            $data = json_decode(file_get_contents("php://input"), true);
             $mode = $_POST["mode"]      ?? null;
             $week_date = $_POST["week_date"]      ?? null;
             $week_number = $_POST["week_number"]      ?? null;
